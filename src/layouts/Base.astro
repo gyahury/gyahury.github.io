@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { LANGS, LANG_LABEL, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Path after the language prefix, e.g. "/blog/". Used by the language switcher. */
+  path?: string;
+  /** Languages that have this page. Defaults to all. */
+  availableLangs?: readonly Lang[];
+}
+
+const { lang, title, description, path = '/', availableLangs = LANGS } = Astro.props;
+const s = t(lang);
+const pageTitle = title ? `${title} | ${s.siteTitle}` : `${s.siteTitle} — ${s.tagline}`;
+const desc = description ?? s.tagline;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const current = Astro.url.pathname;
+const nav = [
+  { href: `/${lang}/`, label: s.home },
+  { href: `/${lang}/blog/`, label: s.blog },
+  { href: `/${lang}/cases/`, label: s.cases },
+  { href: `/${lang}/about/`, label: s.about },
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={s.siteTitle} href={`/${lang}/rss.xml`} />
+    {availableLangs.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}${path}`, Astro.site)} />)}
+    <meta property="og:title" content={title ?? s.siteTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={`/${lang}/`}>{s.siteTitle}</a>
+        <nav aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+        <div class="lang-switch" aria-label="Language">
+          {LANGS.map((l) =>
+            availableLangs.includes(l) ? (
+              <a href={`/${l}${path}`} aria-current={l === lang ? 'true' : undefined} lang={l}>{l.toUpperCase()}</a>
+            ) : (
+              <span class="disabled" title={LANG_LABEL[l]}>{l.toUpperCase()}</span>
+            )
+          )}
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <a href="https://github.com/gyahury">GitHub</a>
+        <span>·</span>
+        <a href={`/${lang}/rss.xml`}>RSS</a>
+      </div>
+    </footer>
+  </body>
+</html>

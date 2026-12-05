@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { LANG_LABEL, formatDate, t, type Lang } from '../../../i18n';
+import { getPosts, splitId, type Post } from '../../../posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => {
+    const { slug, lang } = splitId(post.id);
+    const siblings = posts
+      .filter((p) => splitId(p.id).slug === slug)
+      .map((p) => splitId(p.id).lang);
+    return { params: { lang, slug }, props: { post, siblings } };
+  });
+}
+
+interface Props {
+  post: Post;
+  siblings: Lang[];
+}
+
+const { post, siblings } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const { slug } = splitId(post.id);
+const { Content } = await render(post);
+const others = siblings.filter((l) => l !== lang);
+---
+<Base
+  lang={lang}
+  title={post.data.title}
+  description={post.data.description}
+  path={`/posts/${slug}/`}
+  availableLangs={siblings}
+>
+  <article>
+    <header class="article-header">
+      <h1>{post.data.title}</h1>
+      <div class="article-meta">
+        <span>{s.publishedOn}: <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time></span>
+        {post.data.updated && (
+          <span>{s.updatedOn}: <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated, lang)}</time></span>
+        )}
+        {post.data.tags.map((tag) => <span>#{tag}</span>)}
+      </div>
+    </header>
+    <div class="article-body">
+      <Content />
+    </div>
+    {others.length > 0 && (
+      <p class="other-langs">
+        {s.otherLangs}:{' '}
+        {others.map((l) => <a href={`/${l}/posts/${slug}/`} lang={l}>{LANG_LABEL[l]}</a>)}
+      </p>
+    )}
+  </article>
+</Base>

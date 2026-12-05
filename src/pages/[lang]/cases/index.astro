@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { langPaths, t, type Lang } from '../../../i18n';
+import { getPostsByLang } from '../../../posts';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const posts = await getPostsByLang(lang, 'case');
+---
+<Base lang={lang} title={s.cases} path="/cases/">
+  <h1>{s.cases}</h1>
+  <PostList posts={posts} lang={lang} empty={s.casesComing} />
+</Base>

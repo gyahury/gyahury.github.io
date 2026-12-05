@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { langPaths, t, type Lang } from '../../i18n';
+import { getPostsByLang } from '../../posts';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const latest = (await getPostsByLang(lang)).slice(0, 5);
+
+const intro = {
+  ja: 'BigQuery・GCP・AWSでデータパイプラインを作っているデータエンジニアです。実務で考えたこと・試したことを記録しています。',
+  en: 'I am a data engineer building data pipelines on BigQuery, GCP and AWS. This is where I write down what I learn and try at work.',
+  ko: 'BigQuery·GCP·AWS로 데이터 파이프라인을 만드는 데이터 엔지니어입니다. 실무에서 고민하고 시도한 것들을 기록합니다.',
+}[lang];
+---
+<Base lang={lang} path="/">
+  <section class="hero">
+    <h1>{s.tagline}</h1>
+    <p>{intro}</p>
+  </section>
+
+  <h2>{s.latest}</h2>
+  <PostList posts={latest} lang={lang} />
+  <p><a href={`/${lang}/blog/`}>{s.allPosts} →</a></p>
+</Base>

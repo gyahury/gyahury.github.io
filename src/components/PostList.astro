@@ -1,0 +1,30 @@
+---
+import { formatDate, t, type Lang } from '../i18n';
+import { postUrl, type Post } from '../posts';
+
+interface Props {
+  posts: Post[];
+  lang: Lang;
+  empty?: string;
+}
+const { posts, lang, empty } = Astro.props;
+---
+{posts.length === 0 ? (
+  <p class="muted">{empty ?? t(lang).noPosts}</p>
+) : (
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <a href={postUrl(post)}>
+          <span class="post-title">{post.data.title}</span>
+          {post.data.draft && <span class="badge">draft</span>}
+        </a>
+        <p class="post-desc">{post.data.description}</p>
+        <p class="post-meta">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+          {post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}
+        </p>
+      </li>
+    ))}
+  </ul>
+)}

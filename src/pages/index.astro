@@ -1,0 +1,25 @@
+---
+// Root: send visitors to the default language.
+import { DEFAULT_LANG } from '../i18n';
+const target = `/${DEFAULT_LANG}/`;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>gyahury</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+    <script is:inline>
+      // Pick the visitor's language when we have it.
+      (function () {
+        var langs = ['ja', 'en', 'ko'];
+        var pref = (navigator.language || 'ja').slice(0, 2);
+        location.replace('/' + (langs.indexOf(pref) >= 0 ? pref : 'ja') + '/');
+      })();
+    </script>
+  </head>
+  <body>
+    <a href={target}>{target}</a>
+  </body>
+</html>
