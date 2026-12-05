@@ -10,6 +10,11 @@ const s = t(lang);
 const copy = {
   ja: {
     lead: '日本でデータエンジニアとして働いています。業務データをクラウドのデータ基盤に集め、分析やAIに使える形で届ける仕事をしています。',
+    careerTitle: '経歴',
+    career: [
+      { period: '2025 – 現在', role: 'データエンジニア（日本／通信・旅行系サービス）', desc: 'クラウドデータ基盤の構築・運用、AWS → BigQuery 移行、AI連携パイプライン' },
+      { period: '2022 – 2023', role: 'データエンジニア（韓国）', desc: 'オンプレミス環境のデータ分析システム運用、データ抽出・加工、Webシステム保守' },
+    ],
     workTitle: '主な仕事',
     work: [
       '各種データベースや外部データをBigQueryへ同期するパイプライン',
@@ -25,6 +30,11 @@ const copy = {
   },
   en: {
     lead: 'I work as a data engineer in Japan. I bring business data into cloud data platforms and deliver it in a shape that analysts and AI can use.',
+    careerTitle: 'Experience',
+    career: [
+      { period: '2025 – present', role: 'Data Engineer (Japan / telecom and travel services)', desc: 'Building and running cloud data platforms, AWS → BigQuery migration, AI-integrated pipelines' },
+      { period: '2022 – 2023', role: 'Data Engineer (Korea)', desc: 'Operating on-premise data analysis systems, data extraction and processing, web system maintenance' },
+    ],
     workTitle: 'What I work on',
     work: [
       'Pipelines that sync data from various databases and other sources into BigQuery',
@@ -40,6 +50,11 @@ const copy = {
   },
   ko: {
     lead: '일본에서 데이터 엔지니어로 일하고 있습니다. 업무 데이터를 클라우드 데이터 기반에 모으고, 분석과 AI에 쓸 수 있는 형태로 전달하는 일을 합니다.',
+    careerTitle: '경력',
+    career: [
+      { period: '2025 – 현재', role: '데이터 엔지니어 (일본 / 통신·여행 계열 서비스)', desc: '클라우드 데이터 기반 구축·운영, AWS → BigQuery 이전, AI 연계 파이프라인' },
+      { period: '2022 – 2023', role: '데이터 엔지니어 (한국)', desc: '온프레미스 데이터 분석 시스템 운영, 데이터 추출·가공, 웹 시스템 유지보수' },
+    ],
     workTitle: '주요 업무',
     work: [
       '각종 데이터베이스와 외부 데이터를 BigQuery로 동기화하는 파이프라인',
@@ -66,6 +81,11 @@ const skills = [
   <article class="about">
     <h1>{s.about}</h1>
     <p>{copy.lead}</p>
+
+    <h2>{copy.careerTitle}</h2>
+    <dl>
+      {copy.career.map((c) => (<><dt>{c.period}</dt><dd><strong>{c.role}</strong><br />{c.desc}</dd></>))}
+    </dl>
 
     <h2>{copy.workTitle}</h2>
     <ul>{copy.work.map((w) => <li>{w}</li>)}</ul>
