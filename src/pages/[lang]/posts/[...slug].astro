@@ -51,7 +51,12 @@ const others = siblings.filter((l) => l !== lang);
     {others.length > 0 && (
       <p class="other-langs">
         {s.otherLangs}:{' '}
-        {others.map((l) => <a href={`/${l}/posts/${slug}/`} lang={l}>{LANG_LABEL[l]}</a>)}
+        {others.map((l, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={`/${l}/posts/${slug}/`} lang={l}>{LANG_LABEL[l]}</a>
+          </>
+        ))}
       </p>
     )}
   </article>
