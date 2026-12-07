@@ -63,4 +63,10 @@ For views with many columns, the definition SQL gets long, and changing a single
 
 Queries still run without column descriptions, so when they disappear, nobody notices for a while. Views in particular lose them quietly because they get small edits so often. As more people use the data, whether the descriptions are still there affects whether they can trust it. If you have views that change often, consider writing the descriptions into the definition itself.
 
+## References
+
+- [CREATE VIEW statement (Data definition language in GoogleSQL)](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_view_statement)
+- [Create logical views](https://cloud.google.com/bigquery/docs/views)
+- [INFORMATION_SCHEMA.COLUMN_FIELD_PATHS view](https://cloud.google.com/bigquery/docs/information-schema-column-field-paths)
+
 Thanks for reading.

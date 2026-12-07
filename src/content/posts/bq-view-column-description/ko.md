@@ -61,4 +61,10 @@ SELECT id, name FROM `dataset.sample`;
 
 컬럼 설명은 없어도 쿼리는 돌아가기 때문에, 사라져도 한동안 아무도 알아차리지 못합니다. 특히 뷰는 작은 수정이 잦은 만큼 더 조용히 사라집니다. 데이터를 쓰는 사람이 늘어날수록 설명이 남아 있는지가 데이터를 믿고 쓸 수 있는지로 이어진다고 생각합니다. 자주 고치는 뷰가 있다면, 정의할 때 설명을 함께 쓰는 방식을 한번 검토해 보시면 좋겠습니다.
 
+## 참고 자료
+
+- [CREATE VIEW 문 (GoogleSQL 데이터 정의 언어)](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=ko#create_view_statement)
+- [논리 뷰 만들기](https://cloud.google.com/bigquery/docs/views?hl=ko)
+- [INFORMATION_SCHEMA.COLUMN_FIELD_PATHS 뷰](https://cloud.google.com/bigquery/docs/information-schema-column-field-paths?hl=ko)
+
 긴 글 읽어 주셔서 감사합니다.

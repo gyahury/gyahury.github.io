@@ -64,4 +64,10 @@ SELECT id, name FROM `dataset.sample`;
 
 カラム説明はなくてもクエリは動くので、消えてもしばらく誰も気づきません。特にビューは小さな修正が多いぶん、より静かに消えていきます。データを使う人が増えるほど、説明が残っているかどうかが、データを信頼して使えるかどうかにつながると考えています。よく修正するビューがあれば、定義と一緒に説明を書く方法を一度検討してみてください。
 
+## 参考資料
+
+- [CREATE VIEW ステートメント（GoogleSQL のデータ定義言語）](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language?hl=ja#create_view_statement)
+- [論理ビューを作成する](https://cloud.google.com/bigquery/docs/views?hl=ja)
+- [INFORMATION_SCHEMA.COLUMN_FIELD_PATHS ビュー](https://cloud.google.com/bigquery/docs/information-schema-column-field-paths?hl=ja)
+
 最後まで読んでいただき、ありがとうございました。
