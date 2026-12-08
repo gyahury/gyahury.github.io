@@ -1,0 +1,19 @@
+name: Publish to dev.to
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/posts/**/en.md"
+  workflow_dispatch:
+
+jobs:
+  devto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish English posts
+        run: python3 scripts/devto_sync.py
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
