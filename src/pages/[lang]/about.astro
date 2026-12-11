@@ -9,7 +9,7 @@ const s = t(lang);
 
 const copy = {
   ja: {
-    lead: '日本でデータエンジニアとして働いています。業務データをクラウドのデータ基盤に集め、分析やAIに使える形で届ける仕事をしています。',
+    lead: '日本で働くデータエンジニアです。AWSとGCPでデータパイプラインの構築・運用を行っており、現在はBigQueryを中心に仕事をしています。',
     careerTitle: '経歴',
     career: [
       { period: '2025 – 現在', role: 'データエンジニア（日本／通信・旅行系サービス）', desc: 'クラウドデータ基盤の構築・運用、AWS → BigQuery 移行、AI連携パイプライン' },
@@ -17,19 +17,28 @@ const copy = {
     ],
     workTitle: '主な仕事',
     work: [
-      '各種データベースや外部データをBigQueryへ同期するパイプライン',
-      '大規模な位置情報データの取り込みとパーティション・クラスタリング設計',
+      '各種データベースや外部ソースをBigQueryに取り込むパイプライン',
+      '大規模データの取り込みとパーティション・クラスタリング設計',
       'Athena中心の分析基盤からBigQueryへの移行',
-      '通話録音を収集し、文字起こし・AI分析につなぐパイプライン',
-      'BigQueryの社内ルール整備と権限・利用状況の管理',
+      '外部・社内システムと連携したデータ処理ワークフローの構築',
+      '定期的なデータ更新や外部データの反映などのデータ運用業務',
     ],
     skillsTitle: '技術',
     certTitle: '資格',
+    certs: [
+      'Google Cloud Professional Data Engineer',
+      'AWS Certified Cloud Practitioner',
+      'SQLD（SQL開発者／韓国）',
+      '情報処理技師（韓国）',
+      'TOEIC 885（2020）',
+    ],
+    integration: 'Google Apps Script · Webhook · 外部データ連携（Amazon SP-API · Ads API、App Store Connect、Google Play、GA4、Search Console など）',
+    ai: 'Claude・MCPを活用した業務自動化',
     langTitle: '言語',
     langs: '韓国語（ネイティブ）・日本語（ビジネス）・英語（読み書き）',
   },
   en: {
-    lead: 'I work as a data engineer in Japan. I bring business data into cloud data platforms and deliver it in a shape that analysts and AI can use.',
+    lead: 'I am a data engineer working in Japan. I build and run data pipelines on AWS and GCP, and my work now centers on BigQuery.',
     careerTitle: 'Experience',
     career: [
       { period: '2025 – present', role: 'Data Engineer (Japan / telecom and travel services)', desc: 'Building and running cloud data platforms, AWS → BigQuery migration, AI-integrated pipelines' },
@@ -37,19 +46,28 @@ const copy = {
     ],
     workTitle: 'What I work on',
     work: [
-      'Pipelines that sync data from various databases and other sources into BigQuery',
-      'Ingesting large-scale location data, with partitioning and clustering design',
+      'Pipelines that bring data from various databases and external sources into BigQuery',
+      'Ingesting large-scale data, with partitioning and clustering design',
       'Migrating an Athena-based analytics platform to BigQuery',
-      'Pipelines that collect call recordings and feed them into transcription and AI analysis',
-      'BigQuery conventions, access control and usage management',
+      'Data processing workflows that connect external and internal systems',
+      'Data operations such as scheduled data refreshes and loading external data',
     ],
     skillsTitle: 'Tech',
-    certTitle: 'Certification',
+    certTitle: 'Certifications',
+    certs: [
+      'Google Cloud Professional Data Engineer',
+      'AWS Certified Cloud Practitioner',
+      'SQLD (SQL Developer, Korea)',
+      'Engineer Information Processing (Korea)',
+      'TOEIC 885 (2020)',
+    ],
+    integration: 'Google Apps Script · Webhook · External data integration (Amazon SP-API · Ads API, App Store Connect, Google Play, GA4, Search Console, etc.)',
+    ai: 'Workflow automation with Claude and MCP',
     langTitle: 'Languages',
     langs: 'Korean (native), Japanese (business), English (reading and writing)',
   },
   ko: {
-    lead: '일본에서 데이터 엔지니어로 일하고 있습니다. 업무 데이터를 클라우드 데이터 기반에 모으고, 분석과 AI에 쓸 수 있는 형태로 전달하는 일을 합니다.',
+    lead: '일본에서 일하는 데이터 엔지니어입니다. AWS와 GCP에서 데이터 파이프라인을 만들고 운영하며, 지금은 BigQuery를 중심으로 일하고 있습니다.',
     careerTitle: '경력',
     career: [
       { period: '2025 – 현재', role: '데이터 엔지니어 (일본 / 통신·여행 계열 서비스)', desc: '클라우드 데이터 기반 구축·운영, AWS → BigQuery 이전, AI 연계 파이프라인' },
@@ -57,24 +75,34 @@ const copy = {
     ],
     workTitle: '주요 업무',
     work: [
-      '각종 데이터베이스와 외부 데이터를 BigQuery로 동기화하는 파이프라인',
-      '대규모 위치 정보 데이터 적재와 파티션·클러스터링 설계',
+      '각종 데이터베이스·외부 소스를 BigQuery로 가져오는 파이프라인',
+      '대용량 데이터 적재와 파티션·클러스터링 설계',
       'Athena 중심 분석 기반의 BigQuery 이전',
-      '통화 녹음을 수집해 음성 인식·AI 분석으로 연결하는 파이프라인',
-      'BigQuery 사내 규칙 정비와 권한·사용량 관리',
+      '외부·사내 시스템과 연계한 데이터 처리 워크플로 구축',
+      '정기 데이터 갱신·외부 데이터 반영 등 데이터 운영 업무',
     ],
     skillsTitle: '기술',
     certTitle: '자격증',
+    certs: [
+      'Google Cloud Professional Data Engineer',
+      'AWS Certified Cloud Practitioner',
+      'SQLD (SQL 개발자)',
+      '정보처리기사',
+      'TOEIC 885 (2020)',
+    ],
+    integration: 'Google Apps Script · Webhook · 외부 데이터 연동(Amazon SP-API · Ads API, App Store Connect, Google Play, GA4, Search Console 등)',
+    ai: 'Claude·MCP를 활용한 업무 자동화',
     langTitle: '언어',
     langs: '한국어(모국어) · 일본어(비즈니스) · 영어(읽기·쓰기)',
   },
 }[lang];
 
 const skills = [
-  ['GCP', 'BigQuery · Cloud Storage · Cloud Run · Cloud Scheduler · Storage Transfer Service'],
-  ['AWS', 'S3 · Lambda · Athena · Glue · EC2'],
-  ['Data', 'Python (pandas, PyArrow) · SQL · MySQL · Parquet'],
-  ['Automation', 'Google Apps Script · LLM APIs (Gemini) · faster-whisper'],
+  ['GCP', 'BigQuery · Cloud Storage · Cloud Run · Cloud Scheduler · Cloud KMS · Secret Manager · IAM · Storage Transfer Service · BigQuery Data Transfer Service'],
+  ['AWS', 'S3 · Lambda · Step Functions · Secrets Manager · CloudWatch · Athena · Glue (Data Catalog) · EC2'],
+  ['Data', 'Python · SQL · MySQL · DuckDB · Parquet'],
+  ['Integration', copy.integration],
+  ['AI', copy.ai],
 ];
 ---
 <Base lang={lang} title={s.about} path="/about/">
@@ -96,7 +124,7 @@ const skills = [
     </dl>
 
     <h2>{copy.certTitle}</h2>
-    <ul><li>Google Cloud Professional Data Engineer</li></ul>
+    <ul>{copy.certs.map((c) => <li>{c}</li>)}</ul>
 
     <h2>{copy.langTitle}</h2>
     <p>{copy.langs}</p>

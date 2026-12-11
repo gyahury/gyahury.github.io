@@ -33,12 +33,16 @@ main.wrap { padding-top: 2.5rem; padding-bottom: 4rem; min-height: 70vh; }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem; }
 .brand { font-weight: 700; color: var(--fg); text-decoration: none; letter-spacing: 0.01em; }
 nav { display: flex; gap: 1rem; flex: 1; }
-nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
 nav a[aria-current='page'] { color: var(--fg); font-weight: 600; }
 .lang-switch { display: flex; gap: 0.5rem; font-size: 0.8rem; }
 .lang-switch a { color: var(--muted); text-decoration: none; }
 .lang-switch a[aria-current='true'] { color: var(--fg); font-weight: 700; }
 .lang-switch .disabled { color: var(--line); cursor: default; }
+@media (max-width: 560px) {
+  .header-inner nav { order: 1; flex-basis: 100%; }
+  .lang-switch { margin-left: auto; }
+}
 
 .site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: 0.85rem; color: var(--muted); }
 .site-footer .wrap { display: flex; gap: 0.5rem; }
