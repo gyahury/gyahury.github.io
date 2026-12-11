@@ -4,6 +4,8 @@ Reads  src/content/posts/<slug>/en.md
 Takes  posts with `draft: false` and `syndicate.devto: true`
 Creates the article on dev.to, or updates it if an article with the same
 title already exists (changing the title creates a new article). Needs the DEVTO_API_KEY environment variable.
+Links to other blog posts (/en/posts/<slug>/) are pointed at the dev.to article
+when that post is already on dev.to, otherwise at the blog.
 Run with --dry-run to print what would be sent without calling the API.
 """
 import json
@@ -16,6 +18,9 @@ from pathlib import Path
 POSTS = Path(__file__).resolve().parent.parent / "src/content/posts"
 API = "https://dev.to/api"
 DRY = "--dry-run" in sys.argv
+SITE = "https://gyahury.github.io"
+USER = "gyahury"
+LINK = re.compile(r"\]\((?:https://gyahury\.github\.io)?/(ja|en|ko)/posts/([A-Za-z0-9_-]+)/?(#[^)\s]*)?\)")
 
 
 def parse(text):
@@ -74,12 +79,45 @@ def my_articles():
         if not batch:
             return found
         for a in batch:
-            found[a["title"]] = a["id"]
+            found[a["title"]] = {"id": a["id"], "url": a.get("url") if a.get("published") else None}
         page += 1
 
 
+def public_articles():
+    """Published articles without the API key (used by --dry-run)."""
+    req = urllib.request.Request(
+        f"{API}/articles?username={USER}&per_page=100", headers={"User-Agent": "gyahury-blog-sync"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as res:
+            return {a["title"]: {"id": a["id"], "url": a.get("url")} for a in json.loads(res.read())}
+    except Exception as e:
+        print(f"WARNING could not read public articles: {e}")
+        return {}
+
+
+def rewrite_links(body, titles, existing, where):
+    def sub(m):
+        lang, slug, frag = m.group(1), m.group(2), m.group(3) or ""
+        if slug not in titles:
+            print(f"WARNING {where}: link target not found: {slug}")
+        url = (existing.get(titles.get(slug) or "") or {}).get("url") if lang == "en" else None
+        target = f"{url}{frag}" if url else f"{SITE}/{lang}/posts/{slug}/{frag}"
+        print(f"link {where}: /{lang}/posts/{slug}/ -> {target}")
+        return f"]({target})"
+
+    return LINK.sub(sub, body)
+
+
 def main():
-    existing = {} if DRY else my_articles()
+    existing = public_articles() if DRY else my_articles()
+    titles = {}
+    for d in POSTS.iterdir():
+        if not d.is_dir():
+            continue
+        en = d / "en.md"
+        m = parse(en.read_text(encoding="utf-8"))[0] if en.exists() else None
+        titles[d.name] = unquote(m["title"]) if m and "title" in m else None
     for src in sorted(POSTS.glob("*/en.md")):
         meta, body = parse(src.read_text(encoding="utf-8"))
         if not meta:
@@ -90,12 +128,12 @@ def main():
         slug = src.parent.name
         article = {
             "title": unquote(meta["title"]),
-            "body_markdown": body.lstrip("\n"),
+            "body_markdown": rewrite_links(body.lstrip("\n"), titles, existing, slug),
             "published": True,
             "tags": tags(meta.get("tags", "[]")),
             "description": unquote(meta.get("description", "")),
         }
-        art_id = existing.get(article["title"])
+        art_id = (existing.get(article["title"]) or {}).get("id")
         if DRY:
             info = {k: v for k, v in article.items() if k != "body_markdown"}
             print(json.dumps({"action": "update" if art_id else "create", **info}, ensure_ascii=False, indent=2))
