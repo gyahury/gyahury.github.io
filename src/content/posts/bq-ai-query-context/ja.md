@@ -8,6 +8,7 @@ draft: false
 syndicate:
   zenn: true
   zenn_emoji: "🧭"
+  zenn_slug: "bigquery-ai-query-context"
 ---
 
 こんにちは。BigQueryを中心にデータパイプラインの開発・運用をしているデータエンジニアのgyahuryです。
