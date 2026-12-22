@@ -12,6 +12,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -68,8 +70,18 @@ def call(method, path, payload=None):
             "User-Agent": "gyahury-blog-sync",
         },
     )
-    with urllib.request.urlopen(req) as res:
-        return json.loads(res.read() or "null")
+    # dev.to answers 429 when requests come too fast; wait and send again.
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req) as res:
+                return json.loads(res.read() or "null")
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 5:
+                raise
+            retry_after = e.headers.get("Retry-After") or ""
+            wait = min(int(retry_after), 120) + 1 if retry_after.isdigit() else 30
+            print(f"429 on {method} {path}, retrying in {wait}s", flush=True)
+            time.sleep(wait)
 
 
 def my_articles():
@@ -133,6 +145,8 @@ def main():
             "tags": tags(meta.get("tags", "[]")),
             "description": unquote(meta.get("description", "")),
         }
+        if not DRY:
+            time.sleep(5)
         art_id = (existing.get(article["title"]) or {}).get("id")
         if DRY:
             info = {k: v for k, v in article.items() if k != "body_markdown"}
